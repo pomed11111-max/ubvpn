@@ -1,28 +1,2013 @@
-HTML
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Домен ubvpn.ru продается</title>
-  <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 20px; box-sizing: border-box; }
-    .card { background: #1e293b; padding: 40px 30px; border-radius: 16px; max-width: 460px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #334155; }
-    h1 { font-size: 38px; margin: 0 0 10px; color: #38bdf8; letter-spacing: 1px; }
-    p { font-size: 16px; color: #cbd5e1; line-height: 1.5; margin: 0 0 25px; }
-    .price { font-size: 22px; font-weight: 700; color: #fff; background: #0f172a; padding: 12px; border-radius: 10px; margin-bottom: 25px; }
-    .btn { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 28px; border-radius: 10px; transition: background 0.2s; width: 100%; box-sizing: border-box; }
-    .btn:hover { background: #1d4ed8; }
-    .note { font-size: 13px; color: #64748b; margin-top: 18px; margin-bottom: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гаражный покер — трекер дружеских игр</title>
+<style>
+  /* =====================================================================
+     DESIGN TOKENS & THEMES (Dark Graphite Garage Club + Light Mode)
+     ===================================================================== */
+  :root {
+    --bg: #121417;
+    --bg-elev: #16191e;
+    --card: #1b1f25;
+    --card-hover: #22272f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(230, 169, 71, 0.35);
+    --text: #eef1f5;
+    --text-muted: #9aa3b2;
+    --accent: #e6a947;
+    --accent-soft: rgba(230, 169, 71, 0.14);
+    --accent-text: #16120a;
+    --win: #2fbf71;
+    --win-soft: rgba(47, 191, 113, 0.14);
+    --loss: #e85d5d;
+    --loss-soft: rgba(232, 93, 93, 0.14);
+    --zero: #8b94a3;
+    --zero-soft: rgba(139, 148, 163, 0.14);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f3f4f6;
+    --bg-elev: #ebedf0;
+    --card: #ffffff;
+    --card-hover: #f9fafb;
+    --border: rgba(17, 24, 39, 0.10);
+    --border-strong: rgba(201, 134, 24, 0.45);
+    --text: #171a21;
+    --text-muted: #5c6472;
+    --accent: #c98618;
+    --accent-soft: rgba(201, 134, 24, 0.12);
+    --accent-text: #ffffff;
+    --win: #1e9e5a;
+    --win-soft: rgba(30, 158, 90, 0.12);
+    --loss: #d44242;
+    --loss-soft: rgba(212, 66, 66, 0.12);
+    --zero: #667080;
+    --zero-soft: rgba(102, 112, 128, 0.12);
+    --shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Subtle atmospheric header glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(900px, 100vw);
+    height: 280px;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* =====================================================================
+     COMMON COMPONENTS
+     ===================================================================== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card-hover);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { filter: brightness(1.07); border-color: var(--accent); }
+
+  .btn-danger {
+    color: var(--loss);
+    background: var(--loss-soft);
+    border-color: rgba(232, 93, 93, 0.28);
+  }
+  .btn-danger:hover { border-color: var(--loss); }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .input, .textarea, .select {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+    outline: none;
+    transition: border-color 0.16s ease;
+  }
+
+  .input:focus, .textarea:focus, .select:focus {
+    border-color: var(--accent);
+  }
+
+  .textarea {
+    resize: vertical;
+    min-height: 82px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-win { background: var(--win-soft); color: var(--win); }
+  .badge-loss { background: var(--loss-soft); color: var(--loss); }
+  .badge-zero { background: var(--zero-soft); color: var(--zero); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+  .text-win { color: var(--win); }
+  .text-loss { color: var(--loss); }
+  .text-zero { color: var(--zero); }
+  .text-accent { color: var(--accent); }
+  .text-muted { color: var(--text-muted); }
+
+  /* =====================================================================
+     LOGIN SCREEN
+     ===================================================================== */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px 26px;
+    text-align: center;
+  }
+
+  .brand-logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  .login-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .login-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 6px 0 22px;
+  }
+
+  .player-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .player-chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .player-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* =====================================================================
+     HEADER & NAVIGATION
+     ===================================================================== */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .brand-note {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tab-btn {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: center;
+  }
+
+  .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px var(--accent-soft);
+  }
+
+  /* =====================================================================
+     STATS STRIP
+     ===================================================================== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stats-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* =====================================================================
+     FILTER BAR & TABLE
+     ===================================================================== */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pill-btn:hover { color: var(--text); }
+  .pill-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+
+  th, td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  th {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    background: var(--bg-elev);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+  }
+  tbody tr.clickable-row:hover { background: var(--card-hover); }
+
+  .td-right { text-align: right; }
+  .td-center { text-align: center; }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+  }
+  .rank-1 { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+
+  /* Balance Diverging Chart */
+  .balance-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 12px;
+  }
+
+  .b-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 110px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+
+  .b-name {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .b-track {
+    position: relative;
+    height: 18px;
+    background: var(--bg-elev);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .b-zero-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--text-muted);
+    opacity: 0.45;
+    transform: translateX(-1px);
+    z-index: 2;
+  }
+
+  .b-bar {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .b-bar-win { left: 50%; background: var(--win); }
+  .b-bar-loss { right: 50%; background: var(--loss); }
+
+  .b-val {
+    text-align: right;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* =====================================================================
+     FORMS & DROPZONE
+     ===================================================================== */
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .live-preview {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+    background: var(--bg-elev);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .dropzone-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .preview-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .thumb-del {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =====================================================================
+     GAME & FEED CARDS
+     ===================================================================== */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .feed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .entry-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .entry-author {
+    font-weight: 800;
+    color: var(--text);
+    font-size: 14.5px;
+  }
+
+  .entry-nums {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+  }
+
+  .entry-note {
+    font-size: 14.5px;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .entry-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .entry-photos img {
+    width: 112px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    transition: transform 0.14s ease;
+  }
+  .entry-photos img:hover { transform: scale(1.03); }
+
+  .entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .react-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .react-btn:hover { border-color: var(--accent); color: var(--text); }
+  .react-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-muted);
+    font-size: 14.5px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* =====================================================================
+     FOOTER & MODALS / LIGHTBOX / TOAST
+     ===================================================================== */
+  .footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 10, 0.76);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 100;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 84vh;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+  }
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 150;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* =====================================================================
+     RESPONSIVE
+     ===================================================================== */
+  @media (max-width: 820px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .feed-grid { grid-template-columns: 1fr; }
+    .form-grid-3 { grid-template-columns: 1fr; }
+    .b-row { grid-template-columns: 88px 1fr 94px; gap: 8px; }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 6px; }
+    .tab-btn { font-size: 13px; padding: 10px 8px; }
+    .container { padding: 14px 12px 36px; }
+    .card { padding: 15px; }
+  }
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>ubvpn.ru</h1>
-    <p>Короткий запоминающийся домен для сервиса, IT-проекта или бизнеса продается.</p>
-    <div class="price">Цена: 15 000 ₽ (возможен торг)</div>
-    <a href="https://t.me/pomed11111?text=Здравствуйте!%20Интересует%20покупка%20домена%20ubvpn.ru" class="btn" target="_blank">Написать владельцу в Telegram</a>
-    <p class="note">Официальное переоформление через регистратора Reg.ru</p>
+
+<!-- =====================================================================
+     LOGIN SCREEN
+     ===================================================================== -->
+<div id="loginScreen">
+  <div class="card login-card">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+      </svg>
+    </div>
+    <h1 class="login-title">Гаражный покер</h1>
+    <p class="login-sub">Трекер дружеских игр на условные фишки. Без паролей и лишних таблиц.</p>
+
+    <form id="loginForm">
+      <label class="field-label" for="loginInput" style="text-align:left;">Введите свой логин (имя)</label>
+      <input id="loginInput" class="input" type="text" placeholder="Например: Макс" maxlength="24" autocomplete="off" required>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px;">Войти</button>
+    </form>
+
+    <div id="quickLoginWrap" class="hidden" style="margin-top:20px;">
+      <div class="field-label" style="text-align:center;">Или нажмите на имя, чтобы войти сразу:</div>
+      <div id="quickLoginList" class="player-chips"></div>
+    </div>
+
+    <div style="margin-top:22px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-sm" id="btnLoginDemo">Загрузить демо</button>
+      <button type="button" class="btn btn-sm" id="btnLoginTheme">Светлая тема</button>
+    </div>
   </div>
+</div>
+
+<!-- =====================================================================
+     MAIN APP
+     ===================================================================== -->
+<div id="appShell" class="container hidden">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Гаражный покер</div>
+        <div class="brand-note">Дружеский учёт в условных фишках</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="user-pill" id="headerUserPill">Игрок</span>
+      <button type="button" class="btn btn-sm" id="btnThemeToggle">Светлая тема</button>
+      <button type="button" class="btn btn-sm" id="btnExportJson">Бэкап JSON</button>
+      <button type="button" class="btn btn-sm btn-danger" id="btnLogout">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs (Exactly 3) -->
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="totals" role="tab">Итоги</button>
+    <button type="button" class="tab-btn" data-tab="cabinet" role="tab">Мой кабинет</button>
+    <button type="button" class="tab-btn" data-tab="feed" role="tab">Заметки и фото</button>
+  </nav>
+
+  <!-- TAB 1: ИТОГИ -->
+  <section id="tab-totals">
+    <div class="stats-grid" id="totalsSummary"></div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="totalsFilter">
+        <button type="button" class="pill-btn active" data-filter="all">Все</button>
+        <button type="button" class="pill-btn" data-filter="win">Чистый выигрыш (+)</button>
+        <button type="button" class="pill-btn" data-filter="loss">Чистый проигрыш (−)</button>
+      </div>
+      <div class="text-muted" style="font-size:12.5px;">Нажмите на игрока в таблице, чтобы посмотреть его заметки</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;" class="td-center">Место</th>
+            <th>Игрок</th>
+            <th class="td-right">Игр сыграно</th>
+            <th class="td-right">Всего завёл (фишки)</th>
+            <th class="td-right">Всего вывел (фишки)</th>
+            <th class="td-right">Чистый выигрыш / проигрыш</th>
+          </tr>
+        </thead>
+        <tbody id="totalsTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="font-size:16px;font-weight:800;">Диаграмма баланса</h2>
+        <span class="text-muted" style="font-size:12.5px;">Вправо — чистый выигрыш • Влево — чистый проигрыш</span>
+      </div>
+      <div id="balanceChart" class="balance-chart"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: МОЙ КАБИНЕТ -->
+  <section id="tab-cabinet" class="hidden">
+    <div class="stats-grid-3" id="cabinetSummary"></div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="gameFormTitle" style="font-size:17px;font-weight:800;">Записать игру</h2>
+        <button type="button" class="btn btn-sm hidden" id="btnCancelEdit">Отменить правку</button>
+      </div>
+
+      <form id="gameForm">
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="gameDate">Дата</label>
+            <input id="gameDate" class="input" type="date" required>
+          </div>
+          <div>
+            <label class="field-label" for="gameBuyIn">Завёл в начале игры (фишки)</label>
+            <input id="gameBuyIn" class="input num" type="number" min="0" step="1" placeholder="1000" required>
+          </div>
+          <div>
+            <label class="field-label" for="gameCashOut">Вывел в конце игры (фишки)</label>
+            <input id="gameCashOut" class="input num" type="number" min="0" step="1" placeholder="1500" required>
+          </div>
+        </div>
+
+        <div class="live-preview" id="liveNetPreview">
+          <span class="text-muted">Чистый итог:</span>
+          <span class="num text-zero">0 фишек (в ноль)</span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="gameNote">Смешной комментарий / заметка (необязательно)</label>
+          <textarea id="gameNote" class="textarea" placeholder="Ушёл на перерыв и пропустил лучшую раздачу вечера"></textarea>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label">Прикрепить фото (необязательно, до 3 шт.)</label>
+          <div class="dropzone" id="gameDropzone">
+            <input type="file" id="gamePhotoInput" accept="image/*" multiple class="hidden">
+            <div style="font-weight:600;font-size:13.5px;">Нажмите или перетащите фото сюда</div>
+            <div class="dropzone-hint">Фото сжимаются автоматически. Не загружайте личные данные или снимки без согласия друзей</div>
+          </div>
+          <div class="preview-thumbs" id="gameThumbs"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnSaveGame">Сохранить игру</button>
+      </form>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:16px;font-weight:800;">Мои игры</h3>
+      <span class="text-muted" id="cabinetGamesCount" style="font-size:13px;">0 записей</span>
+    </div>
+    <div class="cards-list" id="cabinetGamesList"></div>
+  </section>
+
+  <!-- TAB 3: ЗАМЕТКИ И ФОТО -->
+  <section id="tab-feed" class="hidden">
+    <div class="card" style="margin-bottom:18px;">
+      <h2 style="font-size:17px;font-weight:800;margin-bottom:12px;">Добавить быструю заметку или фото</h2>
+      <form id="quickNoteForm">
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="quickNoteText">Смешной комментарий</label>
+          <textarea id="quickNoteText" class="textarea" placeholder="Например: Кто-то опять заказал пиццу прямо во время финального круга..."></textarea>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="field-label">Фото (необязательно, до 3 шт.)</label>
+          <div class="dropzone" id="noteDropzone">
+            <input type="file" id="notePhotoInput" accept="image/*" multiple class="hidden">
+            <div style="font-weight:600;font-size:13.5px;">Нажмите или перетащите фото сюда</div>
+            <div class="dropzone-hint">Фото сжимаются автоматически. Не загружайте личные данные или снимки без согласия друзей</div>
+          </div>
+          <div class="preview-thumbs" id="noteThumbs"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Опубликовать</button>
+      </form>
+    </div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="feedFilterType">
+        <button type="button" class="pill-btn active" data-filter="all">Всё</button>
+        <button type="button" class="pill-btn" data-filter="photos">Только с фото</button>
+        <button type="button" class="pill-btn" data-filter="notes">Только заметки</button>
+      </div>
+      <div style="min-width:190px;">
+        <select id="feedPlayerSelect" class="select" aria-label="Фильтр по игроку">
+          <option value="all">Все игроки</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="feed-grid" id="feedList"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div id="storageStatus">Хранение: локальное (localStorage)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-sm" id="btnLoadDemo">Загрузить демо</button>
+      <button type="button" class="btn btn-sm btn-danger" id="btnClearAll">Очистить всё</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Player Notes Modal -->
+<div id="playerModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <h3 id="playerModalTitle" style="font-size:18px;font-weight:800;">Записи игрока</h3>
+      <button type="button" class="btn btn-sm" id="btnClosePlayerModal">Закрыть</button>
+    </div>
+    <div id="playerModalBody" class="cards-list"></div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightboxModal" class="modal-backdrop hidden">
+  <img id="lightboxImg" class="lightbox-img" alt="Просмотр фото">
+</div>
+
+<!-- Confirm Modal (No native alert/confirm) -->
+<div id="confirmModal" class="modal-backdrop hidden">
+  <div class="modal-card" style="max-width:400px;text-align:center;">
+    <h3 id="confirmTitle" style="font-size:17px;font-weight:800;margin-bottom:8px;">Подтверждение</h3>
+    <p id="confirmText" class="text-muted" style="font-size:14px;margin-bottom:18px;"></p>
+    <div style="display:flex;justify-content:center;gap:10px;">
+      <button type="button" class="btn" id="btnConfirmCancel">Отмена</button>
+      <button type="button" class="btn btn-danger" id="btnConfirmOk">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     1. STORAGE & SAFE HELPERS (localStorage + transparent Firestore hook)
+     ===================================================================== */
+  const STORAGE_KEY = 'garazhny_poker_v1';
+  const SESSION_KEY = 'garazhny_poker_user';
+  const THEME_KEY = 'garazhny_poker_theme';
+  const REACTIONS = ['😂', '🔥', '👏'];
+
+  let state = {
+    games: [],      // { id, player, date, buyIn, cashOut, note, photos:[], reactions:{'😂':[]}, createdAt }
+    notes: []       // { id, player, date, text, photos:[], reactions:{'😂':[]}, createdAt }
+  };
+
+  let currentUser = null;
+  let activeTab = 'totals';
+  let totalsFilter = 'all';
+  let feedTypeFilter = 'all';
+  let feedPlayerFilter = 'all';
+
+  let editingGameId = null;
+  let gameDraftPhotos = [];
+  let noteDraftPhotos = [];
+  let confirmCallback = null;
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDateRu(iso) {
+    if (!iso) return '';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+  }
+
+  function fmtChips(n) {
+    return Math.round(n).toLocaleString('ru-RU');
+  }
+
+  function fmtSigned(n) {
+    const v = Math.round(n);
+    if (v > 0) return `+${fmtChips(v)}`;
+    if (v < 0) return `−${fmtChips(Math.abs(v))}`;
+    return '0';
+  }
+
+  function netLabel(n) {
+    if (n > 0) return 'выигрыш';
+    if (n < 0) return 'проигрыш';
+    return 'в ноль';
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function openConfirm(title, text, onOk) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmText').textContent = text;
+    document.getElementById('confirmModal').classList.remove('hidden');
+    confirmCallback = onOk;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.games) && Array.isArray(parsed.notes)) {
+          state = parsed;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast('Не удалось сохранить: переполнена память браузера');
+    }
+  }
+
+  /* =====================================================================
+     2. CLIENT-SIDE IMAGE COMPRESSION (Canvas -> JPEG 720px, q=0.72)
+     ===================================================================== */
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) return reject(new Error('Не изображение'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Ошибка чтения'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Ошибка загрузки фото'));
+        img.onload = () => {
+          const maxSide = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+            else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* =====================================================================
+     3. PROCEDURAL DEMO MEME IMAGES (Canvas dataURL, no external URLs)
+     ===================================================================== */
+  function generateDemoCardImg(title, subtitle, accentColor) {
+    const c = document.createElement('canvas');
+    c.width = 560;
+    c.height = 360;
+    const g = c.getContext('2d');
+
+    // Felt green-graphite background
+    const grad = g.createRadialGradient(280, 170, 30, 280, 180, 340);
+    grad.addColorStop(0, '#224737');
+    grad.addColorStop(1, '#101c17');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 560, 360);
+
+    // Table border
+    g.strokeStyle = 'rgba(230,169,71,0.35)';
+    g.lineWidth = 4;
+    g.strokeRect(18, 18, 524, 324);
+
+    // Playing cards silhouette
+    const drawCard = (x, y, ang, rank, suit, color) => {
+      g.save();
+      g.translate(x, y);
+      g.rotate(ang);
+      g.fillStyle = '#f8f9fa';
+      g.strokeStyle = '#cbd5e1';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.roundRect(-34, -48, 68, 96, 8);
+      g.fill(); g.stroke();
+      g.fillStyle = color;
+      g.font = 'bold 22px Inter, sans-serif';
+      g.fillText(rank, -24, -22);
+      g.font = '32px Inter, sans-serif';
+      g.fillText(suit, -12, 16);
+      g.restore();
+    };
+    drawCard(210, 145, -0.16, 'A', '♠', '#111827');
+    drawCard(280, 138, 0.02, 'K', '♥', '#dc2626');
+    drawCard(350, 148, 0.17, '7', '♦', '#dc2626');
+
+    // Chips stack
+    const chips = ['#e6a947', '#2fbf71', '#e85d5d'];
+    chips.forEach((col, i) => {
+      g.fillStyle = col;
+      g.beginPath(); g.ellipse(98 + i * 28, 222, 18, 10, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    });
+
+    // Bottom caption banner
+    g.fillStyle = 'rgba(12, 16, 20, 0.84)';
+    g.fillRect(18, 256, 524, 86);
+    g.fillStyle = accentColor;
+    g.font = 'bold 22px Inter, sans-serif';
+    g.textAlign = 'center';
+    g.fillText(title, 280, 294);
+    g.fillStyle = '#cbd5e1';
+    g.font = '15px Inter, sans-serif';
+    g.fillText(subtitle, 280, 322);
+
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+
+  function loadDemoData() {
+    const img1 = generateDemoCardImg('«КАРЕ ИЗ ВОЗДУХА»', 'Саня был уверен, что блеф пройдёт...', '#e6a947');
+    const img2 = generateDemoCardImg('СТОЛ В ГАРАЖЕ • 22:40', 'Когда Макс снова зашёл за добавкой пиццы', '#2fbf71');
+
+    state = {
+      games: [
+        { id: uid(), player: 'Макс',  date: '2026-12-10', buyIn: 1000, cashOut: 1650, note: 'Два раза поймал старший стрит подряд. Парни сказали, что это магия гаражного света.', photos: [img2], reactions: { '😂': ['Дёня'], '🔥': ['Саня', 'Артём'], '👏': ['Дёня'] }, createdAt: 1 },
+        { id: uid(), player: 'Дёня',  date: '2026-12-10', buyIn: 1000, cashOut: 720,  note: 'Ушёл на перерыв за чаем и пропустил лучшую раздачу вечера.', photos: [], reactions: { '😂': ['Макс', 'Саня'] }, createdAt: 2 },
+        { id: uid(), player: 'Саня',  date: '2026-12-10', buyIn: 1000, cashOut: 1000, note: 'Идеальный баланс: никому не проиграл, никого не огорчил.', photos: [], reactions: { '👏': ['Артём'] }, createdAt: 3 },
+        { id: uid(), player: 'Артём', date: '2026-12-10', buyIn: 1000, cashOut: 630,  note: 'Решил, что 2-7 разномастные — это знак судьбы.', photos: [], reactions: { '😂': ['Макс', 'Дёня', 'Саня'] }, createdAt: 4 },
+        { id: uid(), player: 'Макс',  date: '2026-12-16', buyIn: 1200, cashOut: 1450, note: 'Закрепил результат и спокойно ушёл домой вовремя.', photos: [], reactions: { '🔥': ['Дёня'] }, createdAt: 5 },
+        { id: uid(), player: 'Дёня',  date: '2026-12-16', buyIn: 1200, cashOut: 1580, note: 'Отыгрался за прошлый чай! Терпение решает.', photos: [], reactions: { '👏': ['Макс', 'Саня'] }, createdAt: 6 },
+        { id: uid(), player: 'Саня',  date: '2026-12-16', buyIn: 1200, cashOut: 850,  note: 'Блефовал до самого конца с пустой рукой.', photos: [img1], reactions: { '😂': ['Макс', 'Артём'] }, createdAt: 7 },
+        { id: uid(), player: 'Артём', date: '2026-12-16', buyIn: 1200, cashOut: 920,  note: 'Фишки кончились ровно одновременно с чипсами.', photos: [], reactions: { '😂': ['Дёня'] }, createdAt: 8 }
+      ],
+      notes: [
+        { id: uid(), player: 'Саня', date: '2026-12-18', text: 'Предлагаю в следующую пятницу играть без телефона — а то Дёня гуглит, бьёт ли флеш стрит 😂', photos: [], reactions: { '😂': ['Макс', 'Артём'], '🔥': ['Дёня'] }, createdAt: 9 }
+      ]
+    };
+    saveState();
+    renderAll();
+    showToast('Демо-данные загружены');
+  }
+
+  /* =====================================================================
+     4. AGGREGATION
+     ===================================================================== */
+  function getAllPlayers() {
+    const set = new Set();
+    state.games.forEach(g => set.add(g.player));
+    state.notes.forEach(n => set.add(n.player));
+    if (currentUser) set.add(currentUser);
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+  }
+
+  function getPlayerRows() {
+    const map = new Map();
+    for (const g of state.games) {
+      if (!map.has(g.player)) {
+        map.set(g.player, { player: g.player, games: 0, buyIn: 0, cashOut: 0, net: 0 });
+      }
+      const r = map.get(g.player);
+      r.games += 1;
+      r.buyIn += Number(g.buyIn) || 0;
+      r.cashOut += Number(g.cashOut) || 0;
+      r.net = r.cashOut - r.buyIn;
+    }
+    return Array.from(map.values()).sort((a, b) => b.net - a.net || b.games - a.games);
+  }
+
+  /* =====================================================================
+     5. RENDERING
+     ===================================================================== */
+  function renderLoginQuickList() {
+    const players = getAllPlayers().filter(Boolean);
+    const wrap = document.getElementById('quickLoginWrap');
+    const list = document.getElementById('quickLoginList');
+    if (players.length === 0) {
+      wrap.classList.add('hidden');
+      return;
+    }
+    wrap.classList.remove('hidden');
+    list.innerHTML = '';
+    players.forEach(name => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'player-chip';
+      btn.textContent = name;
+      btn.addEventListener('click', () => loginAs(name));
+      list.appendChild(btn);
+    });
+  }
+
+  function renderTotals() {
+    const rows = getPlayerRows();
+    const notesCount = state.notes.length + state.games.filter(g => (g.note && g.note.trim()) || (g.photos && g.photos.length)).length;
+    const leader = rows[0] && rows[0].net > 0 ? `${rows[0].player} (${fmtSigned(rows[0].net)})` : 'Пока нет';
+
+    document.getElementById('totalsSummary').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-label">Всего игр</div>
+        <div class="stat-value num">${state.games.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Участников</div>
+        <div class="stat-value num">${rows.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Главный плюс</div>
+        <div class="stat-value num ${rows[0] && rows[0].net > 0 ? 'text-win' : 'text-zero'}" style="font-size:18px;">${escapeHtml(leader)}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Заметок и фото</div>
+        <div class="stat-value num text-accent">${notesCount}</div>
+      </div>
+    `;
+
+    const filtered = rows.filter(r => {
+      if (totalsFilter === 'win') return r.net > 0;
+      if (totalsFilter === 'loss') return r.net < 0;
+      return true;
+    });
+
+    const tbody = document.getElementById('totalsTbody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="td-center text-muted" style="padding:28px;">Записей пока нет. Добавьте игру в «Мой кабинет» или нажмите «Загрузить демо».</td></tr>`;
+    } else {
+      tbody.innerHTML = filtered.map((r, i) => {
+        const cls = r.net > 0 ? 'text-win' : (r.net < 0 ? 'text-loss' : 'text-zero');
+        const bCls = r.net > 0 ? 'badge-win' : (r.net < 0 ? 'badge-loss' : 'badge-zero');
+        return `
+          <tr class="clickable-row" data-player="${escapeHtml(r.player)}">
+            <td class="td-center"><span class="rank-badge ${i === 0 && totalsFilter === 'all' && r.net > 0 ? 'rank-1' : ''}">${i + 1}</span></td>
+            <td style="font-weight:700;">${escapeHtml(r.player)}</td>
+            <td class="td-right num">${r.games}</td>
+            <td class="td-right num">${fmtChips(r.buyIn)}</td>
+            <td class="td-right num">${fmtChips(r.cashOut)}</td>
+            <td class="td-right num">
+              <strong class="${cls}" style="margin-right:6px;">${fmtSigned(r.net)}</strong>
+              <span class="badge ${bCls}">${netLabel(r.net)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr.clickable-row').forEach(tr => {
+        tr.addEventListener('click', () => openPlayerModal(tr.dataset.player));
+      });
+    }
+
+    // Diverging Balance Chart
+    const chart = document.getElementById('balanceChart');
+    if (rows.length === 0) {
+      chart.innerHTML = `<div class="text-muted" style="font-size:13.5px;">Добавьте первую игру, чтобы увидеть диаграмму баланса.</div>`;
+    } else {
+      const maxAbs = Math.max(100, ...rows.map(r => Math.abs(r.net)));
+      chart.innerHTML = rows.map(r => {
+        const pct = Math.min(48, (Math.abs(r.net) / maxAbs) * 48);
+        const cls = r.net > 0 ? 'text-win' : (r.net < 0 ? 'text-loss' : 'text-zero');
+        const bar = r.net > 0
+          ? `<div class="b-bar b-bar-win" style="width:${pct}%"></div>`
+          : (r.net < 0 ? `<div class="b-bar b-bar-loss" style="width:${pct}%"></div>` : '');
+        return `
+          <div class="b-row">
+            <div class="b-name">${escapeHtml(r.player)}</div>
+            <div class="b-track"><div class="b-zero-line"></div>${bar}</div>
+            <div class="b-val num ${cls}">${fmtSigned(r.net)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function renderCabinet() {
+    if (!currentUser) return;
+    const myGames = state.games
+      .filter(g => g.player === currentUser)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+
+    const buyIn = myGames.reduce((s, g) => s + (Number(g.buyIn) || 0), 0);
+    const cashOut = myGames.reduce((s, g) => s + (Number(g.cashOut) || 0), 0);
+    const net = cashOut - buyIn;
+    const netCls = net > 0 ? 'text-win' : (net < 0 ? 'text-loss' : 'text-zero');
+
+    document.getElementById('cabinetSummary').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-label">Всего завёл</div>
+        <div class="stat-value num">${fmtChips(buyIn)}</div>
+        <div class="stat-sub">фишек</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Всего вывел</div>
+        <div class="stat-value num">${fmtChips(cashOut)}</div>
+        <div class="stat-sub">фишек</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Чистый итог</div>
+        <div class="stat-value num ${netCls}">${fmtSigned(net)}</div>
+        <div class="stat-sub">${netLabel(net)}</div>
+      </div>
+    `;
+
+    document.getElementById('cabinetGamesCount').textContent = `${myGames.length} зап.`;
+    const list = document.getElementById('cabinetGamesList');
+
+    if (myGames.length === 0) {
+      list.innerHTML = `<div class="empty-state">У вас пока нет записанных игр. Заполните форму выше!</div>`;
+      return;
+    }
+
+    list.innerHTML = myGames.map(g => {
+      const gNet = (Number(g.cashOut) || 0) - (Number(g.buyIn) || 0);
+      const cls = gNet > 0 ? 'text-win' : (gNet < 0 ? 'text-loss' : 'text-zero');
+      const bCls = gNet > 0 ? 'badge-win' : (gNet < 0 ? 'badge-loss' : 'badge-zero');
+      const photosHtml = (g.photos && g.photos.length)
+        ? `<div class="entry-photos">${g.photos.map(src => `<img src="${src}" alt="Фото игры" data-lightbox="${src}">`).join('')}</div>`
+        : '';
+      const noteHtml = g.note ? `<div class="entry-note">${escapeHtml(g.note)}</div>` : '';
+      return `
+        <div class="entry-card">
+          <div class="entry-head">
+            <div class="entry-meta">
+              <span class="entry-author">${formatDateRu(g.date)}</span>
+              <span class="badge ${bCls} num">${fmtSigned(gNet)} фишек (${netLabel(gNet)})</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" data-edit="${g.id}">Редактировать</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del-game="${g.id}">Удалить</button>
+            </div>
+          </div>
+          <div class="entry-nums num">
+            <span>Завёл: <strong>${fmtChips(g.buyIn)}</strong></span>
+            <span>Вывел: <strong>${fmtChips(g.cashOut)}</strong></span>
+            <span>Итог: <strong class="${cls}">${fmtSigned(gNet)}</strong></span>
+          </div>
+          ${noteHtml}
+          ${photosHtml}
+        </div>
+      `;
+    }).join('');
+
+    list.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => startEditGame(btn.dataset.edit));
+    });
+    list.querySelectorAll('[data-del-game]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openConfirm('Удалить игру?', 'Запись и прикреплённые к ней фото будут удалены.', () => {
+          state.games = state.games.filter(x => x.id !== btn.dataset.delGame);
+          saveState(); renderAll(); showToast('Игра удалена');
+        });
+      });
+    });
+    bindLightbox(list);
+  }
+
+  function renderFeed() {
+    // Update player filter options
+    const sel = document.getElementById('feedPlayerSelect');
+    const players = getAllPlayers();
+    sel.innerHTML = `<option value="all">Все игроки</option>` + players.map(p =>
+      `<option value="${escapeHtml(p)}" ${feedPlayerFilter === p ? 'selected' : ''}>${escapeHtml(p)}</option>`
+    ).join('');
+
+    // Combine games (that have note or photos) + standalone notes
+    const items = [];
+    state.games.forEach(g => {
+      const hasNote = g.note && g.note.trim().length > 0;
+      const hasPhoto = g.photos && g.photos.length > 0;
+      if (hasNote || hasPhoto) {
+        items.push({
+          kind: 'game', id: g.id, player: g.player, date: g.date,
+          text: g.note || '', photos: g.photos || [],
+          net: (Number(g.cashOut) || 0) - (Number(g.buyIn) || 0),
+          reactions: g.reactions || {}, createdAt: g.createdAt || 0
+        });
+      }
+    });
+    state.notes.forEach(n => {
+      items.push({
+        kind: 'note', id: n.id, player: n.player, date: n.date,
+        text: n.text || '', photos: n.photos || [],
+        net: null, reactions: n.reactions || {}, createdAt: n.createdAt || 0
+      });
+    });
+
+    items.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.createdAt - a.createdAt);
+
+    const filtered = items.filter(it => {
+      if (feedPlayerFilter !== 'all' && it.player !== feedPlayerFilter) return false;
+      if (feedTypeFilter === 'photos' && it.photos.length === 0) return false;
+      if (feedTypeFilter === 'notes' && !it.text.trim()) return false;
+      return true;
+    });
+
+    const list = document.getElementById('feedList');
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">По выбранным фильтрам заметок и фото пока нет.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(it => {
+      const badge = it.net === null
+        ? `<span class="badge badge-accent">заметка</span>`
+        : `<span class="badge ${it.net > 0 ? 'badge-win' : (it.net < 0 ? 'badge-loss' : 'badge-zero')} num">${fmtSigned(it.net)} фишек</span>`;
+
+      const photosHtml = it.photos.length
+        ? `<div class="entry-photos">${it.photos.map(src => `<img src="${src}" alt="Фото" data-lightbox="${src}">`).join('')}</div>`
+        : '';
+
+      const reactsHtml = REACTIONS.map(em => {
+        const arr = Array.isArray(it.reactions[em]) ? it.reactions[em] : [];
+        const active = currentUser && arr.includes(currentUser);
+        return `<button type="button" class="react-btn ${active ? 'active' : ''}" data-kind="${it.kind}" data-id="${it.id}" data-emoji="${em}">${em} <span class="num">${arr.length}</span></button>`;
+      }).join('');
+
+      const canDelete = currentUser === it.player;
+      return `
+        <article class="entry-card">
+          <div class="entry-head">
+            <div class="entry-meta">
+              <span class="entry-author">${escapeHtml(it.player)}</span>
+              <span>${formatDateRu(it.date)}</span>
+            </div>
+            ${badge}
+          </div>
+          ${it.text ? `<div class="entry-note">${escapeHtml(it.text)}</div>` : ''}
+          ${photosHtml}
+          <div class="entry-foot">
+            <div class="reactions">${reactsHtml}</div>
+            ${canDelete ? `<button type="button" class="btn btn-sm btn-danger" data-del-feed="${it.kind}:${it.id}">Удалить</button>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    list.querySelectorAll('.react-btn').forEach(btn => {
+      btn.addEventListener('click', () => toggleReaction(btn.dataset.kind, btn.dataset.id, btn.dataset.emoji));
+    });
+    list.querySelectorAll('[data-del-feed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [kind, id] = btn.dataset.delFeed.split(':');
+        openConfirm('Удалить запись?', kind === 'game' ? 'Комментарий и фото будут удалены из игры.' : 'Заметка будет удалена.', () => {
+          if (kind === 'note') {
+            state.notes = state.notes.filter(n => n.id !== id);
+          } else {
+            const g = state.games.find(x => x.id === id);
+            if (g) { g.note = ''; g.photos = []; }
+          }
+          saveState(); renderAll(); showToast('Удалено');
+        });
+      });
+    });
+    bindLightbox(list);
+  }
+
+  function renderAll() {
+    renderLoginQuickList();
+    renderTotals();
+    renderCabinet();
+    renderFeed();
+  }
+
+  function toggleReaction(kind, id, emoji) {
+    if (!currentUser) return;
+    const arr = kind === 'game' ? state.games : state.notes;
+    const item = arr.find(x => x.id === id);
+    if (!item) return;
+    if (!item.reactions) item.reactions = {};
+    if (!Array.isArray(item.reactions[emoji])) item.reactions[emoji] = [];
+    const idx = item.reactions[emoji].indexOf(currentUser);
+    if (idx >= 0) item.reactions[emoji].splice(idx, 1);
+    else item.reactions[emoji].push(currentUser);
+    saveState();
+    renderFeed();
+  }
+
+  function openPlayerModal(playerName) {
+    document.getElementById('playerModalTitle').textContent = `Записи игрока: ${playerName}`;
+    const body = document.getElementById('playerModalBody');
+    const items = [];
+    state.games.filter(g => g.player === playerName).forEach(g => {
+      items.push({ date: g.date, net: g.cashOut - g.buyIn, buyIn: g.buyIn, cashOut: g.cashOut, text: g.note || '', photos: g.photos || [] });
+    });
+    state.notes.filter(n => n.player === playerName).forEach(n => {
+      items.push({ date: n.date, net: null, text: n.text || '', photos: n.photos || [] });
+    });
+    items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    if (items.length === 0) {
+      body.innerHTML = `<div class="empty-state">Записей пока нет.</div>`;
+    } else {
+      body.innerHTML = items.map(it => {
+        const badge = it.net === null
+          ? `<span class="badge badge-accent">заметка</span>`
+          : `<span class="badge ${it.net > 0 ? 'badge-win' : (it.net < 0 ? 'badge-loss' : 'badge-zero')} num">${fmtSigned(it.net)} фишек (${netLabel(it.net)})</span>`;
+        const photosHtml = it.photos.length
+          ? `<div class="entry-photos">${it.photos.map(src => `<img src="${src}" alt="Фото" data-lightbox="${src}">`).join('')}</div>`
+          : '';
+        return `
+          <div class="entry-card">
+            <div class="entry-head">
+              <span class="entry-author">${formatDateRu(it.date)}</span>
+              ${badge}
+            </div>
+            ${it.net !== null ? `<div class="text-muted num" style="font-size:13px;">Завёл: ${fmtChips(it.buyIn)} • Вывел: ${fmtChips(it.cashOut)}</div>` : ''}
+            ${it.text ? `<div class="entry-note">${escapeHtml(it.text)}</div>` : ''}
+            ${photosHtml}
+          </div>
+        `;
+      }).join('');
+      bindLightbox(body);
+    }
+    document.getElementById('playerModal').classList.remove('hidden');
+  }
+
+  function bindLightbox(container) {
+    container.querySelectorAll('[data-lightbox]').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightboxImg').src = img.dataset.lightbox;
+        document.getElementById('lightboxModal').classList.remove('hidden');
+      });
+    });
+  }
+
+  /* =====================================================================
+     6. FORMS & PHOTO DRAFTING
+     ===================================================================== */
+  function renderDraftThumbs(containerId, list) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = list.map((src, i) => `
+      <div class="thumb-wrap">
+        <img src="${src}" alt="Миниатюра" data-lightbox="${src}">
+        <button type="button" class="thumb-del" data-rm="${i}" title="Удалить фото">×</button>
+      </div>
+    `).join('');
+    el.querySelectorAll('.thumb-del').forEach(btn => {
+      btn.addEventListener('click', () => {
+        list.splice(Number(btn.dataset.rm), 1);
+        renderDraftThumbs(containerId, list);
+      });
+    });
+    bindLightbox(el);
+  }
+
+  function setupDropzone(zoneId, inputId, listRef, thumbsId) {
+    const zone = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+
+    const handleFiles = async files => {
+      for (const file of files) {
+        if (listRef.length >= 3) { showToast('Можно прикрепить не более 3 фото'); break; }
+        try {
+          const dataUrl = await compressImage(file);
+          listRef.push(dataUrl);
+        } catch (_) {
+          showToast('Не удалось обработать фото');
+        }
+      }
+      renderDraftThumbs(thumbsId, listRef);
+      input.value = '';
+    };
+
+    zone.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => handleFiles(input.files));
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+  }
+
+  function updateLiveNet() {
+    const b = Number(document.getElementById('gameBuyIn').value) || 0;
+    const c = Number(document.getElementById('gameCashOut').value) || 0;
+    const net = c - b;
+    const cls = net > 0 ? 'text-win' : (net < 0 ? 'text-loss' : 'text-zero');
+    document.getElementById('liveNetPreview').innerHTML = `
+      <span class="text-muted">Чистый итог:</span>
+      <span class="num ${cls}">${fmtSigned(net)} фишек (${netLabel(net)})</span>
+    `;
+  }
+
+  function resetGameForm() {
+    editingGameId = null;
+    gameDraftPhotos = [];
+    document.getElementById('gameFormTitle').textContent = 'Записать игру';
+    document.getElementById('btnSaveGame').textContent = 'Сохранить игру';
+    document.getElementById('btnCancelEdit').classList.add('hidden');
+    document.getElementById('gameDate').value = todayStr();
+    document.getElementById('gameBuyIn').value = '';
+    document.getElementById('gameCashOut').value = '';
+    document.getElementById('gameNote').value = '';
+    renderDraftThumbs('gameThumbs', gameDraftPhotos);
+    updateLiveNet();
+  }
+
+  function startEditGame(id) {
+    const g = state.games.find(x => x.id === id);
+    if (!g) return;
+    editingGameId = id;
+    gameDraftPhotos = [...(g.photos || [])];
+    document.getElementById('gameFormTitle').textContent = 'Редактировать игру';
+    document.getElementById('btnSaveGame').textContent = 'Сохранить изменения';
+    document.getElementById('btnCancelEdit').classList.remove('hidden');
+    document.getElementById('gameDate').value = g.date;
+    document.getElementById('gameBuyIn').value = g.buyIn;
+    document.getElementById('gameCashOut').value = g.cashOut;
+    document.getElementById('gameNote').value = g.note || '';
+    renderDraftThumbs('gameThumbs', gameDraftPhotos);
+    updateLiveNet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* =====================================================================
+     7. AUTH, THEME, TABS & EXPORT
+     ===================================================================== */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    const label = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+    document.getElementById('btnThemeToggle').textContent = label;
+    document.getElementById('btnLoginTheme').textContent = label;
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function loginAs(name) {
+    const clean = (name || '').trim();
+    if (!clean) return;
+    currentUser = clean;
+    localStorage.setItem(SESSION_KEY, clean);
+    document.getElementById('headerUserPill').textContent = clean;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+    resetGameForm();
+    renderAll();
+  }
+
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('appShell').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('loginInput').value = '';
+    renderLoginQuickList();
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    ['totals', 'cabinet', 'feed'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    });
+    renderAll();
+  }
+
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `garazhny-poker-backup-${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Бэкап JSON скачан');
+  }
+
+  /* =====================================================================
+     8. EVENT WIRING & INIT
+     ===================================================================== */
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    loginAs(document.getElementById('loginInput').value);
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', logout);
+  document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
+  document.getElementById('btnLoginTheme').addEventListener('click', toggleTheme);
+  document.getElementById('btnExportJson').addEventListener('click', exportJson);
+
+  document.getElementById('btnLoginDemo').addEventListener('click', () => {
+    loadDemoData();
+    renderLoginQuickList();
+  });
+
+  document.getElementById('btnLoadDemo').addEventListener('click', () => {
+    openConfirm('Загрузить демо-данные?', 'Текущие записи будут заменены 4 тестовыми игроками и 8 играми.', loadDemoData);
+  });
+
+  document.getElementById('btnClearAll').addEventListener('click', () => {
+    openConfirm('Очистить все данные?', 'Все игры, заметки и фото будут удалены без возможности восстановления.', () => {
+      state = { games: [], notes: [] };
+      saveState();
+      renderAll();
+      showToast('Все данные очищены');
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('#totalsFilter .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#totalsFilter .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      totalsFilter = btn.dataset.filter;
+      renderTotals();
+    });
+  });
+
+  document.querySelectorAll('#feedFilterType .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#feedFilterType .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      feedTypeFilter = btn.dataset.filter;
+      renderFeed();
+    });
+  });
+
+  document.getElementById('feedPlayerSelect').addEventListener('change', e => {
+    feedPlayerFilter = e.target.value;
+    renderFeed();
+  });
+
+  document.getElementById('gameBuyIn').addEventListener('input', updateLiveNet);
+  document.getElementById('gameCashOut').addEventListener('input', updateLiveNet);
+  document.getElementById('btnCancelEdit').addEventListener('click', resetGameForm);
+
+  document.getElementById('gameForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const date = document.getElementById('gameDate').value || todayStr();
+    const buyIn = Math.max(0, Math.round(Number(document.getElementById('gameBuyIn').value) || 0));
+    const cashOut = Math.max(0, Math.round(Number(document.getElementById('gameCashOut').value) || 0));
+    const note = document.getElementById('gameNote').value.trim();
+
+    if (editingGameId) {
+      const g = state.games.find(x => x.id === editingGameId);
+      if (g) {
+        g.date = date; g.buyIn = buyIn; g.cashOut = cashOut;
+        g.note = note; g.photos = [...gameDraftPhotos];
+      }
+      showToast('Игра обновлена');
+    } else {
+      state.games.push({
+        id: uid(), player: currentUser, date, buyIn, cashOut, note,
+        photos: [...gameDraftPhotos], reactions: {}, createdAt: Date.now()
+      });
+      showToast('Игра сохранена');
+    }
+    saveState();
+    resetGameForm();
+    renderAll();
+  });
+
+  document.getElementById('quickNoteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const text = document.getElementById('quickNoteText').value.trim();
+    if (!text && noteDraftPhotos.length === 0) {
+      showToast('Напишите комментарий или прикрепите фото');
+      return;
+    }
+    state.notes.push({
+      id: uid(), player: currentUser, date: todayStr(), text,
+      photos: [...noteDraftPhotos], reactions: {}, createdAt: Date.now()
+    });
+    document.getElementById('quickNoteText').value = '';
+    noteDraftPhotos = [];
+    renderDraftThumbs('noteThumbs', noteDraftPhotos);
+    saveState();
+    renderAll();
+    showToast('Заметка опубликована');
+  });
+
+  setupDropzone('gameDropzone', 'gamePhotoInput', gameDraftPhotos, 'gameThumbs');
+  setupDropzone('noteDropzone', 'notePhotoInput', noteDraftPhotos, 'noteThumbs');
+
+  document.getElementById('btnClosePlayerModal').addEventListener('click', () => {
+    document.getElementById('playerModal').classList.add('hidden');
+  });
+  document.getElementById('playerModal').addEventListener('click', e => {
+    if (e.target.id === 'playerModal') document.getElementById('playerModal').classList.add('hidden');
+  });
+  document.getElementById('lightboxModal').addEventListener('click', () => {
+    document.getElementById('lightboxModal').classList.add('hidden');
+  });
+  document.getElementById('btnConfirmCancel').addEventListener('click', () => {
+    document.getElementById('confirmModal').classList.add('hidden');
+    confirmCallback = null;
+  });
+  document.getElementById('btnConfirmOk').addEventListener('click', () => {
+    document.getElementById('confirmModal').classList.add('hidden');
+    if (confirmCallback) confirmCallback();
+    confirmCallback = null;
+  });
+
+  // Boot
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(savedTheme);
+  loadState();
+  renderLoginQuickList();
+
+  const savedUser = localStorage.getItem(SESSION_KEY);
+  if (savedUser) {
+    loginAs(savedUser);
+  }
+})();
+</script>
 </body>
 </html>
